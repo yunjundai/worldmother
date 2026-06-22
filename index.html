@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="母親節大冒險 - 雙語互動遊戲，帶孩子環遊世界認識各國母親節習俗">
+    <title>母親節大冒險 Mother's Day Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Animated Background Canvas -->
+        <canvas id="bg-canvas"></canvas>
+
+        <!-- Progress Bar (Hot Air Balloon Route) -->
+        <div id="progress-bar">
+            <div id="progress-track">
+                <div id="progress-fill"></div>
+                <div id="progress-balloon">🎈</div>
+            </div>
+            <div id="progress-stops"></div>
+        </div>
+
+        <!-- Country Title Overlay -->
+        <div id="country-title" class="hidden">
+            <span id="country-flag"></span>
+            <span id="country-name-zh"></span>
+            <span id="country-name-en"></span>
+        </div>
+
+        <!-- Inventory -->
+        <div id="inventory">
+            <div class="inventory-label">收集欄</div>
+            <div id="inventory-items"></div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="game-hud" class="hidden">
+            <div class="hud-pill"><span>分數</span><strong id="hud-score">0</strong></div>
+            <div class="hud-pill"><span>等級</span><strong id="hud-level">1</strong></div>
+            <div class="hud-pill hp-pill"><span>HP</span><strong id="hud-hp">5/5</strong></div>
+            <div class="hud-pill xp-pill"><span>XP</span><strong id="hud-xp">0/100</strong></div>
+            <div class="hud-pill combo-pill"><span>Combo</span><strong id="hud-combo">0</strong></div>
+            <div class="hud-pill timer-pill"><span>時間</span><strong id="hud-timer">--</strong></div>
+        </div>
+
+        <!-- Audio Control -->
+        <button id="audio-toggle" aria-label="Toggle audio">
+            <svg id="audio-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <svg id="audio-off-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
+        <!-- Minigame Container -->
+        <div id="minigame-container"></div>
+
+        <!-- Reward Popup -->
+        <div id="reward-popup" class="hidden">
+            <div id="reward-glow"></div>
+            <div id="reward-emoji"></div>
+            <div id="reward-text"></div>
+        </div>
+
+        <!-- Start / Restart Buttons -->
+        <button id="start-btn" class="hidden">
+            <span class="btn-icon">🎈</span>
+            <span class="btn-zh">開始旅程</span>
+            <span class="btn-en">Start Journey</span>
+        </button>
+        <button id="restart-btn" class="hidden">
+            <span class="btn-icon">🔄</span>
+            <span class="btn-zh">重新遊玩</span>
+            <span class="btn-en">Play Again</span>
+        </button>
+
+        <!-- Dialogue Box -->
+        <div id="dialogue-box">
+            <div id="speaker-avatar-wrap">
+                <div id="speaker-avatar"></div>
+            </div>
+            <div id="dialogue-content">
+                <div id="dialogue-zh"></div>
+                <div id="dialogue-en"></div>
+            </div>
+            <button id="next-btn">
+                <span>下一步</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+
+        <!-- Transition Overlay -->
+        <div id="transition-overlay" class="hidden"></div>
+
+        <!-- Confetti / Ending Canvas -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- Ending Collection Review -->
+        <div id="ending-review" class="hidden">
+            <h1 id="ending-title">母親節快樂<br><span>Happy Mother's Day</span></h1>
+            <div id="ending-items"></div>
+            <p id="ending-message"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
